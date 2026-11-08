@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Clesson\Silverstripe\Contacts\Models;
 
-use JeroenDesloovere\VCard\VCard;
+use Sabre\VObject\Component\VCard;
 use Clesson\Silverstripe\Geocoding\Forms\AddressField;
 use Clesson\Silverstripe\Geocoding\Models\Address;
 use SilverStripe\Forms\FieldList;
@@ -85,7 +85,7 @@ class Employee extends Contact
     public function getVCard(): VCard
     {
         $person = $this->PersonID ? $this->Person() : null;
-        return $person ? $person->getVCard() : new VCard();
+        return $person ? $person->getVCard() : parent::getVCard();
     }
 
     /**

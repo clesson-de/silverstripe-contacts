@@ -5,6 +5,8 @@ namespace Clesson\Silverstripe\Contacts\Controllers;
 use Clesson\Silverstripe\Contacts\Models\Contact;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\HTTPRequest;
+use SilverStripe\Control\HTTPResponse;
+use SilverStripe\View\Parsers\URLSegmentFilter;
 
 /**
  * Controller actions for the Contact models.
@@ -23,17 +25,13 @@ class ContactController extends \SilverStripe\Control\Controller
     ];
 
     /**
-     * Download contact as vCard file.
-     * When using an iOS device < iOS 8 it will export as a .ics file because iOS devices don't support the default
-     * .vcf files.
+     * Download contact as a vCard file.
      */
     public function vcard(HTTPRequest $request)
     {
         if ($Slug = $this->getRequest()->param('Slug')) {
             if ($contact = Contact::get_by_slug($Slug)) {
-                $card = $contact->getVCard();
-                $card->download();
-                exit;
+                return $this->vcardResponse($contact);
             } else {
                 $this->getResponse()->setStatusCode(404);
             }
@@ -41,6 +39,16 @@ class ContactController extends \SilverStripe\Control\Controller
             $this->getResponse()->setStatusCode(400);
         }
         return $this->getResponse();
+    }
+
+    protected function vcardResponse(Contact $contact): HTTPResponse
+    {
+        $body = $contact->getVCard()->serialize();
+        $filename = URLSegmentFilter::create()->filter($contact->getFullName()) ?: 'unknown';
+        return $this->getResponse()
+            ->addHeader('Content-Type', 'text/x-vcard; charset=UTF-8')
+            ->addHeader('Content-Disposition', 'attachment; filename="' . $filename . '.vcf"')
+            ->setBody($body);
     }
 
 }

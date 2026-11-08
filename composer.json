@@ -22,14 +22,14 @@
         "silverstripe/framework": "^6",
         "clesson-de/silverstripe-geocoding": "^1",
         "clesson-de/silverstripe-payment-accounts": "^1",
-        "jeroendesloovere/vcard": "^1.7",
         "giggsey/libphonenumber-for-php": "^8.13",
         "phpoffice/phpspreadsheet": "^5.10",
         "tecnickcom/tcpdf": "^6",
         "lekoala/silverstripe-cms-actions": "^2",
         "symbiote/silverstripe-gridfieldextensions": "^5",
         "clesson-de/silverstripe-gridfield-pro": "^2",
-        "clesson-de/silverstripe-autocomplete": "^1"
+        "clesson-de/silverstripe-autocomplete": "^1",
+        "sabre/vobject": "^5.0"
     },
     "require-dev": {
         "clesson-de/silverstripe-codeguard": "^0.0.3"

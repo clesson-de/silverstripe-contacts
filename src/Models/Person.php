@@ -9,7 +9,7 @@ use Clesson\Silverstripe\Contacts\Constants\Gender;
 use Clesson\Silverstripe\Contacts\Helpers\DateHelper;
 use Clesson\Silverstripe\Geocoding\Forms\AddressField;
 use Clesson\Silverstripe\Geocoding\Models\Address;
-use JeroenDesloovere\VCard\VCard;
+use Sabre\VObject\Component\VCard;
 use SilverStripe\Core\Validation\ValidationResult;
 use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\DropdownField;
@@ -163,10 +163,17 @@ class Person extends Contact
      */
     public function getVCard(): VCard
     {
-        $card = new VCard();
-        $card->addName($this->LastName, $this->FirstName, $this->SecondName, $this->PersonTitle, $this->Suffix);
-
-        return $card;
+        return new VCard([
+            'VERSION' => '3.0',
+            'N' => [
+                (string) $this->LastName,
+                (string) $this->FirstName,
+                (string) $this->SecondName,
+                (string) $this->PersonTitle,
+                (string) $this->Suffix,
+            ],
+            'FN' => $this->getFullName(),
+        ], false);
     }
 
     /**

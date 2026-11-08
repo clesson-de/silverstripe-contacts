@@ -30,7 +30,7 @@ A central, flexible contact management system for Silverstripe 6. Manage compani
 | silverstripe/framework | `^6` |
 | clesson-de/silverstripe-geocoding | `^1` |
 | clesson-de/silverstripe-payment-accounts | `^1` |
-| jeroendesloovere/vcard | `^1.7` |
+| sabre/vobject | `^5.0` |
 | giggsey/libphonenumber-for-php | `^8.13` |
 | lekoala/silverstripe-cms-actions | `^2` |
 | symbiote/silverstripe-gridfieldextensions | `^5` |
@@ -51,6 +51,13 @@ composer vendor-expose
 Then run `/dev/build?flush=all`.
 
 ---
+
+## vCard API compatibility
+
+`Contact::getVCard()` returns a `Sabre\VObject\Component\VCard` (vCard 3.0).
+Call `serialize()` to obtain its content; the former JeroenDesloovere vCard API,
+including `download()`, is no longer available. Downloads use `.vcf` for all
+clients; the legacy `.ics` workaround for iOS versions before 8 is not supported.
 
 ## Data Model
 

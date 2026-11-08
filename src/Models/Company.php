@@ -6,7 +6,7 @@ namespace Clesson\Silverstripe\Contacts\Models;
 
 use Clesson\Silverstripe\Autocomplete\Forms\AutocompleteField;
 use Clesson\Silverstripe\Contacts\Forms\GridFieldConfig_EmployeesInCompany;
-use JeroenDesloovere\VCard\VCard;
+use Sabre\VObject\Component\VCard;
 use Clesson\Silverstripe\Geocoding\Forms\AddressField;
 use Clesson\Silverstripe\Geocoding\Models\Address;
 use SilverStripe\Core\Validation\ValidationResult;
@@ -113,9 +113,11 @@ class Company extends Contact
      */
     public function getVCard(): VCard
     {
-        $card = new VCard();
-        $card->addCompany($this->Name1);
-        return $card;
+        return new VCard([
+            'VERSION' => '3.0',
+            'FN' => (string) $this->Name1,
+            'ORG' => [(string) $this->Name1],
+        ], false);
     }
 
     /**

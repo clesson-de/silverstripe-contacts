@@ -6,7 +6,7 @@ namespace Clesson\Silverstripe\Contacts\Models;
 
 use Clesson\Silverstripe\Contacts\Admins\ContactManager;
 use Clesson\Silverstripe\Contacts\Services\GravatarService;
-use JeroenDesloovere\VCard\VCard;
+use Sabre\VObject\Component\VCard;
 use LeKoala\CmsActions\CmsInlineFormAction;
 use libphonenumber\NumberParseException;
 use libphonenumber\PhoneNumberFormat;
@@ -185,7 +185,7 @@ class Contact extends DataObject implements PermissionProvider
      */
     public function getVCard(): VCard
     {
-        return new VCard();
+        return new VCard(['VERSION' => '3.0'], false);
     }
 
     /**
