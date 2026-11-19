@@ -2,7 +2,9 @@
     "name": "silverstripe-contacts",
     "version": "1.0.0",
     "private": true,
+    "type": "module",
     "scripts": {
+        "test": "node --test client/admin/src/tests/*.test.mjs",
         "build:js": "rollup -c",
         "build:css": "sass client/admin/src/scss/ss-contacts.scss client/admin/dist/bundle.css --no-source-map",
         "build": "npm run build:js && npm run build:css",

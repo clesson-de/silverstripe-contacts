@@ -58,22 +58,214 @@ $darkblue: #004e7f;
     }
 }
 
+.contact-avatar {
+    width: 100%;
+    max-width: 180px;
 
-/* .contact-form -> ModelAdmin */
-/* .contact-form -> Contact DetailView */
-.contact-manager--contact {
-    .contact-icon {
-        width: 40px;
-        height: 40px;
-        line-height: 40px;
-        border-radius: 50%;
-        font-size: 16px;
-        color: $color_1;
-        text-align: center;
-        background: #d8e4eb;
-        font-weight: 700;
-        text-shadow: 0 0 2px rgba(255, 255, 255, 1);
+    [hidden] {
+        display: none !important;
     }
+
+    &__portrait {
+        position: relative;
+    }
+
+    &__choose {
+        display: block;
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        padding: 0;
+        border: 2px solid transparent;
+        background: transparent;
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 3px solid $darkblue;
+            outline-offset: 3px;
+        }
+
+        &:disabled {
+            cursor: wait;
+        }
+
+        &--readonly {
+            cursor: default;
+        }
+    }
+
+    &__image,
+    &__silhouette {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        background: $blue;
+        fill: $color_1;
+    }
+
+    button.contact-avatar__choose:not(:disabled) {
+        &:hover,
+        &:focus-visible {
+            .contact-avatar__silhouette {
+                background: $lightblue;
+                fill: $darkblue;
+                box-shadow: inset 0 0 0 2px $color_1;
+            }
+        }
+    }
+
+    &__remove {
+        position: absolute;
+        top: 14.645%;
+        left: 85.355%;
+        transform: translate(-50%, -50%);
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        padding: 5px;
+        border: 0;
+        border-radius: 50%;
+        background: $white;
+        color: #000;
+        cursor: pointer;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+
+        svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $darkblue;
+            outline-offset: 3px;
+        }
+
+        &:disabled {
+            cursor: wait;
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        &__remove {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        &__portrait:hover &__remove,
+        &__portrait:focus-within &__remove {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+
+    @media (any-pointer: coarse) {
+        &__remove {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    }
+
+    &__status,
+    &__crop-status {
+        font-size: 0.85rem;
+        overflow-wrap: anywhere;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    &__dialog {
+        width: min(440px, calc(100vw - 2rem));
+        max-height: calc(100vh - 2rem);
+        margin: auto;
+        padding: 1.5rem;
+        border: 0;
+        border-radius: 0.5rem;
+        overflow: auto;
+        color: #333;
+        background: $white;
+
+        &::backdrop {
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+        }
+    }
+
+    &__viewport {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1;
+        margin-bottom: 1rem;
+        overflow: hidden;
+        touch-action: none;
+        cursor: grab;
+        background: $blue;
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $darkblue;
+            outline-offset: 3px;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: radial-gradient(circle closest-side, transparent 98%, rgba(0, 0, 0, 0.55) 100%);
+        }
+    }
+
+    &__crop-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        max-width: none !important;
+        user-select: none;
+        pointer-events: none;
+    }
+
+    &__zoom {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+}
+
+.grid-field .contact-icon {
+    display: block;
+    width: 40px;
+    height: 40px;
+    max-width: 40px;
+    max-height: 40px;
+    object-fit: cover;
+    overflow: hidden;
+    line-height: 40px;
+    border-radius: 50%;
+    font-size: 16px;
+    color: $color_1;
+    text-align: center;
+    background: #d8e4eb;
+    font-weight: 700;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 1);
 }
 
 .contact-form {

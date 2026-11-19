@@ -54,6 +54,22 @@ en:
   Clesson\Silverstripe\Contacts\Admins\ContactManager:
     MENUTITLE: 'Contacts'
 
+  Clesson\Silverstripe\Contacts\Forms\AvatarUploadField:
+    CHOOSE: 'Upload or replace avatar'
+    REMOVE: 'Remove avatar'
+    TITLE: 'Choose avatar crop'
+    INSTRUCTIONS: 'Drag the image or use the arrow keys to position it. Adjust the zoom to choose the crop.'
+    ZOOM: 'Zoom'
+    CONFIRM: 'Apply'
+    CANCEL: 'Cancel'
+    UPLOADING: 'Uploading avatar...'
+    REMOVING: 'Removing avatar...'
+    SAVED: 'Avatar saved.'
+    REMOVED: 'Avatar removed.'
+    ERROR: 'The avatar could not be saved. Please try again.'
+    IMAGE_ERROR: 'Choose a valid JPEG, PNG or WebP image within the allowed file size.'
+    INVALID_CROP: 'The image or selected crop is invalid. Please choose another image or crop.'
+
   Clesson\Silverstripe\Contacts\Models\ContactConfig:
     SINGULARNAME: 'Contact configuration'
     PLURALNAME: 'Contact configurations'

@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Clesson\Silverstripe\Contacts\Models;
 
 use Clesson\Silverstripe\Contacts\Admins\ContactManager;
+use Clesson\Silverstripe\Contacts\Forms\AvatarUploadField;
+use Clesson\Silverstripe\Contacts\Helpers\AvatarCrop;
 use Clesson\Silverstripe\Contacts\Services\GravatarService;
 use Sabre\VObject\Component\VCard;
 use LeKoala\CmsActions\CmsInlineFormAction;
@@ -12,7 +14,6 @@ use libphonenumber\NumberParseException;
 use libphonenumber\PhoneNumberFormat;
 use libphonenumber\PhoneNumberUtil;
 use SilverStripe\Admin\CMSEditLinkExtension;
-use SilverStripe\AssetAdmin\Forms\UploadField;
 use SilverStripe\Assets\Image;
 use SilverStripe\Control\Controller;
 use SilverStripe\Control\Director;
@@ -32,6 +33,7 @@ use SilverStripe\Security\Permission;
 use SilverStripe\Security\PermissionProvider;
 use SilverStripe\SiteConfig\SiteConfig;
 use SilverStripe\View\Parsers\URLSegmentFilter;
+use SilverStripe\View\HTML;
 
 /**
  * Abstract base class for all contact types.
@@ -53,6 +55,10 @@ use SilverStripe\View\Parsers\URLSegmentFilter;
  * @property string $Fax
  * @property int $AccountID
  * @property int $AvatarID
+ * @property float $AvatarCropX
+ * @property float $AvatarCropY
+ * @property float $AvatarCropSize
+ * @property bool $GravatarDisabled
  * @property int $AddressID
  * @method Member Account()
  * @method Image Avatar()
@@ -67,6 +73,18 @@ use SilverStripe\View\Parsers\URLSegmentFilter;
 class Contact extends DataObject implements PermissionProvider
 {
 
+
+    /** Avatar relation identifier shared by the editor and image renderer. */
+    public const AVATAR = 'Avatar';
+
+    /** Normalized horizontal crop origin in the oriented source image. */
+    public const AVATAR_CROP_X = 'AvatarCropX';
+
+    /** Normalized vertical crop origin in the oriented source image. */
+    public const AVATAR_CROP_Y = 'AvatarCropY';
+
+    /** Square side length relative to the source image's shorter dimension. */
+    public const AVATAR_CROP_SIZE = 'AvatarCropSize';
 
     /**
      * @inheritdoc
@@ -112,6 +130,10 @@ class Contact extends DataObject implements PermissionProvider
         'Phone'          => 'Varchar(30)',
         'Mobile'         => 'Varchar(30)',
         'Fax'            => 'Varchar(30)',
+        'GravatarDisabled' => 'Boolean',
+        self::AVATAR_CROP_X => 'Decimal(12,10)',
+        self::AVATAR_CROP_Y => 'Decimal(12,10)',
+        self::AVATAR_CROP_SIZE => 'Decimal(12,10)',
     ];
 
     /**
@@ -313,7 +335,7 @@ class Contact extends DataObject implements PermissionProvider
      */
     private function fetchGravatarIfMissing(): void
     {
-        if ($this->isFetchingGravatar || $this->AvatarID) {
+        if ($this->isFetchingGravatar || $this->AvatarID || $this->GravatarDisabled) {
             return;
         }
 
@@ -339,7 +361,7 @@ class Contact extends DataObject implements PermissionProvider
         $slug        = $filter->filter($defaultName);
         $count       = 0;
 
-        while (Contact::get_by_slug($slug)) {
+        while (Contact::get()->filter('Slug', $slug)->exclude('ID', (int) $this->ID)->exists()) {
             $count++;
             $slug = $filter->filter($defaultName . ' ' . $count);
         }
@@ -568,8 +590,9 @@ class Contact extends DataObject implements PermissionProvider
         $fields = FieldList::create();
 
         if ($this->exists()) {
-            /** @var UploadField $avatarField */
-            $avatarField = UploadField::create('Avatar', $this->fieldLabel('Avatar'));
+            /** @var AvatarUploadField $avatarField */
+            $avatarField = AvatarUploadField::create(self::AVATAR, $this->fieldLabel(self::AVATAR));
+            $avatarField->setRecord($this);
             $avatarField->setTitle('');
             $avatarField->setFolderName('Contacts/Avatars');
             $fields->add($avatarField);
@@ -631,14 +654,12 @@ class Contact extends DataObject implements PermissionProvider
      */
     public function getIcon(): DBField|string
     {
-        if ($this->AvatarID && ($avatar = $this->Avatar()) && $avatar->exists()) {
-            $thumbnail = $avatar->Fill(40, 40);
-            $src = $thumbnail ? $thumbnail->AbsoluteLink() : $avatar->AbsoluteLink();
-
-            return DBField::create_field(
-                'HTMLText',
-                '<img class="contact-icon" src="' . $src . '" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">'
-            );
+        if ($avatar = AvatarCrop::image($this, 80)) {
+            return DBField::create_field('HTMLText', HTML::createTag('img', [
+                'class' => 'contact-icon',
+                'src' => $avatar->getURL(true),
+                'alt' => '',
+            ]));
         }
 
         if ($initials = $this->Initials) {
@@ -672,9 +693,9 @@ class Contact extends DataObject implements PermissionProvider
      */
     public function getAvatarPreview(): DBField
     {
-        $avatar = $this->Avatar();
-        $image  = $avatar && $avatar->exists()
-            ? '<img src="' . $avatar->Fill(42, 42)->AbsoluteLink() . '" style="border-radius: 50%;">'
+        $avatar = AvatarCrop::image($this, 42);
+        $image  = $avatar
+            ? HTML::createTag('img', ['src' => $avatar->getURL(true), 'alt' => '', 'style' => 'border-radius: 50%;'])
             : '';
 
         return DBField::create_field('HTMLText', $image);

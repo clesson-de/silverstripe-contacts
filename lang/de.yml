@@ -54,6 +54,22 @@ de:
   Clesson\Silverstripe\Contacts\Admins\ContactManager:
     MENUTITLE: 'Kontakte'
 
+  Clesson\Silverstripe\Contacts\Forms\AvatarUploadField:
+    CHOOSE: 'Avatar hochladen oder ersetzen'
+    REMOVE: 'Avatar entfernen'
+    TITLE: 'Bildausschnitt wählen'
+    INSTRUCTIONS: 'Verschieben Sie das Bild mit der Maus oder den Pfeiltasten. Passen Sie den Zoom an, um den Bildausschnitt zu wählen.'
+    ZOOM: 'Zoom'
+    CONFIRM: 'Übernehmen'
+    CANCEL: 'Abbrechen'
+    UPLOADING: 'Avatar wird hochgeladen...'
+    REMOVING: 'Avatar wird entfernt...'
+    SAVED: 'Avatar gespeichert.'
+    REMOVED: 'Avatar entfernt.'
+    ERROR: 'Der Avatar konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.'
+    IMAGE_ERROR: 'Wählen Sie ein gültiges JPEG-, PNG- oder WebP-Bild innerhalb der erlaubten Dateigröße.'
+    INVALID_CROP: 'Das Bild oder der gewählte Ausschnitt ist ungültig. Bitte wählen Sie ein anderes Bild oder einen anderen Ausschnitt.'
+
   Clesson\Silverstripe\Contacts\Models\ContactConfig:
     SINGULARNAME: 'Kontaktkonfiguration'
     PLURALNAME: 'Kontaktkonfigurationen'

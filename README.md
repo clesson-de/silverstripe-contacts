@@ -1,6 +1,6 @@
 # Silverstripe Contacts Module
 
-A central, flexible contact management system for Silverstripe 6. Manage companies, persons, and employees in a unified type hierarchy — complete with addresses, tags, customer numbers, payment accounts, avatars, and vCard export.
+A central, flexible contact management system for Silverstripe 6. Manage companies, persons, and employees in a unified type hierarchy — complete with addresses, tags, payment accounts, avatars, and vCard export.
 
 ## Features
 
@@ -11,8 +11,7 @@ A central, flexible contact management system for Silverstripe 6. Manage compani
 - **One address per contact** — each contact type has a single `has_one Address` relation; the semantic address type (home, business, work) is implied by the contact type
 - **Tag system** — assign contacts to one or more groups via `ContactTag`
 - **Payment accounts** — link bank accounts, credit cards, and online accounts via `ContactPaymentAccountsExtension` (requires `clesson-de/silverstripe-payment-accounts`)
-- **Customer numbers** — auto-generated from a configurable template with date parts and random segments; only assigned to contacts in the CUSTOMER tag group
-- **Avatar upload** — image upload with initials fallback
+- **Avatar upload** — local image picker with manual crop/zoom, circular preview and immediate saving
 - **vCard download** — export any contact as a `.vcf` file (requires `DOWNLOAD_CONTACTS` permission)
 - **CMS member linking** — optionally link a contact to a Silverstripe `Member` account
 - **Website owner** — designate one contact as the site owner, accessible globally in templates
@@ -26,8 +25,10 @@ A central, flexible contact management system for Silverstripe 6. Manage compani
 
 | Dependency | Version |
 |---|---|
-| PHP | `^8.1` |
+| PHP | `^8.3` |
 | silverstripe/framework | `^6` |
+| silverstripe/assets | `^3` |
+| silverstripe/asset-admin | `^3` |
 | clesson-de/silverstripe-geocoding | `^1` |
 | clesson-de/silverstripe-payment-accounts | `^1` |
 | sabre/vobject | `^5.0` |
@@ -137,6 +138,42 @@ using the current member's formats and sorts by `LastEdited`.
 
 ## Configuration
 
+### Contact avatars
+
+Saved companies, persons and employees have a square avatar control in the
+upper-left sidebar. Without an avatar it shows a person silhouette. Click the
+silhouette or current image to select a local JPEG, PNG or WebP image; selecting
+existing assets is not offered.
+
+The crop dialog supports dragging (or arrow keys) and zooming, with a circular
+preview of the chosen square crop. **Apply** uploads the unchanged original and
+immediately saves the avatar and crop on the contact. **Cancel** does not upload
+or change the current avatar. The black cross on a white circular background at
+the avatar's upper-right edge immediately clears the association and restores the
+silhouette without deleting the original asset. It appears on hover or keyboard
+focus and remains visible on touch devices. Its tooltip and accessible label are
+**Remove avatar**. This also disables automatic Gravatar imports for that contact.
+
+Successful uploads and removals display native Silverstripe CMS success toasts,
+not messages below the avatar. Loading feedback and errors remain inline in the
+field or crop dialog.
+
+Avatar changes are independent of the contact form: they remain saved even if
+other edits are discarded, and they do not save unrelated unsaved fields.
+Existing contact edit and asset upload permissions and configured upload size
+limits apply. Readonly/disabled fields do not offer upload or remove actions.
+
+The component, template, scripts and styles live entirely in this module.
+Optional `AvatarCropX`, `AvatarCropY` and `AvatarCropSize` coordinates are stored
+on `Contact`; the source image is never overwritten. Contact list icons and
+avatar previews use the same cached crop, with a CSS circular mask. Avatars in
+contact tables are circular and limited to 40 by 40 pixels. Legacy
+avatars without crop metadata use a centered square crop. Existing list initials
+and empty-image fallbacks remain unchanged.
+
+After updating, run `/dev/build?flush=all` to add the avatar fields, then
+`composer vendor-expose` to expose the bundled assets.
+
 ### Website owner
 
 The module adds a dropdown to your `SiteConfig` for selecting a contact as the website owner. The selected contact is available as a global template variable:
@@ -154,27 +191,6 @@ Or via PHP:
 ```php
 $owner = Contact::current_site_owner();
 ```
-
-### Customer number template
-
-The customer number template is configured in **Settings → Contacts**. The default is `K-{Y}-{N:3}`.
-
-Available placeholders:
-
-| Placeholder | Description | Example |
-|---|---|---|
-| `{Y}` | Year (4-digit) | `2026` |
-| `{y}` | Year (2-digit) | `26` |
-| `{m}` | Month | `04` |
-| `{d}` | Day | `23` |
-| `{H}` | Hour | `14` |
-| `{i}` | Minute | `07` |
-| `{s}` | Second | `52` |
-| `{N:3}` | Random digits (length 3) | `047` |
-| `{A:2}` | Random uppercase letters (length 2) | `KX` |
-| `{X:4}` | Random uppercase letters + digits (length 4) | `A3K9` |
-
-Customer numbers are only auto-generated for contacts that belong to the `CUSTOMER` tag group and do not yet have a customer number.
 
 ### Contact tags
 
@@ -328,6 +344,26 @@ npm run build
 |---|---|---|
 | `build:js` | `client/admin/src/index.js` | `client/admin/dist/bundle.js` |
 | `build:css` | `client/admin/src/scss/ss-contacts.scss` | `client/admin/dist/bundle.css` |
+
+The avatar field loads the bundled editor when rendered. After building, expose
+the compiled files with `composer vendor-expose`. The separate
+`address-region-dropdown.js` bundle continues to be loaded through the CMS
+configuration.
+
+#### Avatar regression tests
+
+Run the frontend crop and interaction tests with Node 22:
+
+```bash
+npm test
+```
+
+From the development application's root, run the focused PHP tests with fresh
+manifests (the integration tests use a temporary database and test asset store):
+
+```bash
+SS_PHPUNIT_FLUSH=1 vendor/bin/phpunit --bootstrap silverstripe-contacts/tests/bootstrap.php silverstripe-contacts/tests
+```
 
 #### Watch mode (during development)
 
