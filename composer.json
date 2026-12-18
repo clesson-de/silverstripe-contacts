@@ -32,7 +32,7 @@
         "clesson-de/silverstripe-payment-accounts": "^1",
         "giggsey/libphonenumber-for-php": "^8.13",
         "phpoffice/phpspreadsheet": "^5.10",
-        "tecnickcom/tcpdf": "^6",
+        "tecnickcom/tcpdf": "^7",
         "lekoala/silverstripe-cms-actions": "^2",
         "symbiote/silverstripe-gridfieldextensions": "^5",
         "clesson-de/silverstripe-gridfield-pro": "^2",

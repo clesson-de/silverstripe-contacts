@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Clesson\Silverstripe\Contacts\Forms\GridField;
 
+use Clesson\Silverstripe\Contacts\Helpers\BirthdayCalendarDocument;
 use Clesson\Silverstripe\Contacts\Models\Person;
 use Clesson\Silverstripe\Forms\GridField\GridFieldMenuItemProvider;
 use SilverStripe\Control\HTTPRequest;
@@ -169,7 +170,7 @@ class GridFieldAction_BirthdayPdfExport implements GridField_HTMLProvider, GridF
      */
     private function createPdfDocument(): TCPDF
     {
-        $pdf = new TCPDF('L', 'mm', 'A3', true, 'UTF-8', false);
+        $pdf = new BirthdayCalendarDocument('L', 'mm', 'A3', true, 'UTF-8', false);
         $pdf->SetCreator('Silverstripe Contacts');
         $pdf->SetTitle(_t(__CLASS__ . '.PDF_TITLE', 'Geburtstagskalender'));
         $pdf->setPrintHeader(false);
