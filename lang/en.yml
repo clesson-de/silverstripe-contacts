@@ -100,14 +100,12 @@ en:
     MOBILE: 'Mobile'
     FAX: 'Fax'
     CONTACT_DETAILS: 'Contact details'
-
-  SilverStripe\Security\Member:
-    Contact: 'Linked contact'
+    ICON: 'Icon'
 
   Duration:
-    Years: '{n} years'
-    Months: '{n} months'
-    Days: '{n} days'
+    YEARS: '{n} years'
+    MONTHS: '{n} months'
+    DAYS: '{n} days'
 
   Clesson\Silverstripe\Contacts\Constants\Gender:
     NOT_KNOWN: 'Unknown'

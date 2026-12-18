@@ -101,14 +101,12 @@ de:
     MOBILE: 'Mobiltelefon'
     FAX: 'Fax'
     CONTACT_DETAILS: 'Kontaktieren'
-
-  SilverStripe\Security\Member:
-    Contact: 'Verknüpfter Kontakt'
+    ICON: 'Symbol'
 
   Duration:
-    Years: '{n} Jahre'
-    Months: '{n} Monate'
-    Days: '{n} Tage'
+    YEARS: '{n} Jahre'
+    MONTHS: '{n} Monate'
+    DAYS: '{n} Tage'
 
   Clesson\Silverstripe\Contacts\Constants\Gender:
     NOT_KNOWN: 'Unbekannt'

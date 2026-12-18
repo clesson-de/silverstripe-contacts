@@ -35,7 +35,7 @@ class GridFieldConfig_ContactsInContactTag extends GridFieldConfig
 
         $dataColumns->setDisplayFields([
             'Icon' => [
-                'title' => _t(Contact::class . '.Icon', 'Icon'),
+                'title' => _t(Contact::class . '.ICON', 'Icon'),
                 'callback' => function($record, $column, $grid) {
                     return $record->Icon;
                 }
