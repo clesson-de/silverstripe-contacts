@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Contacts\Forms;
 
 use Clesson\Silverstripe\Contacts\Models\ContactTag;

@@ -454,7 +454,7 @@ class Contact extends DataObject implements PermissionProvider
         $labels['Name']           = _t(__CLASS__ . '.NAME', 'Display name');
         $labels['Note']           = _t(__CLASS__ . '.NOTE', 'Note');
         $labels['Tags']           = _t(__CLASS__ . '.TAGS', 'Tags');
-        $labels['Account']        = _t(__CLASS__ . '.ACCOUNT', 'CMS Account');
+        $labels['Account']        = _t(__CLASS__ . '.ACCOUNT', 'System user');
         $labels['vCardLink']      = _t(__CLASS__ . '.DOWNLOAD_VCARD', 'Download vCard');
         $labels['Phone']          = _t(__CLASS__ . '.PHONE', 'Phone');
         $labels['Mobile']         = _t(__CLASS__ . '.MOBILE', 'Mobile');
@@ -712,15 +712,15 @@ class Contact extends DataObject implements PermissionProvider
     {
         return [
             'USE_CONTACTS' => [
-                'name'     => _t(__CLASS__ . '.USE_CONTACTS', 'Editing and using contacts'),
+                'name'     => _t(__CLASS__ . '.USE_CONTACTS', 'Edit and use contacts'),
                 'help'     => _t(__CLASS__ . '.USE_CONTACTS_HELP', 'Allows editing and management of contact records'),
-                'category' => _t(__CLASS__ . '.CONTACT_PERMISSIONS', 'Contact actions'),
+                'category' => _t(__CLASS__ . '.CONTACT_PERMISSIONS', 'Contacts'),
                 'sort'     => 200,
             ],
             'DOWNLOAD_CONTACTS' => [
                 'name'     => _t(__CLASS__ . '.DOWNLOAD_CONTACTS', 'Download contacts'),
                 'help'     => _t(__CLASS__ . '.DOWNLOAD_CONTACTS_HELP', 'Allows downloading contact records as vCards'),
-                'category' => _t(__CLASS__ . '.CONTACT_PERMISSIONS', 'Contact actions'),
+                'category' => _t(__CLASS__ . '.CONTACT_PERMISSIONS', 'Contacts'),
                 'sort'     => 200,
             ],
         ];

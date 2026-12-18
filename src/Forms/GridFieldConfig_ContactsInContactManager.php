@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Contacts\Forms;
 
 use Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_BirthdayExport;
@@ -99,7 +101,7 @@ class GridFieldConfig_ContactsInContactManager extends GridFieldConfig
 
         $dataColumns->setDisplayFields([
             'Name' => [
-                'title' => _t(Contact::class . '.NAME', 'Name'),
+                'title' => _t(Contact::class . '.NAME', 'Display name'),
                 'callback' => function ($record, $column, $grid) {
                     $typeIconClass = match ($record->ClassName) {
                         Company::class  => 'font-icon-home',
@@ -147,7 +149,7 @@ class GridFieldConfig_ContactsInContactManager extends GridFieldConfig
     {
         $slot = $toolbar->addItem('search', GridFieldToolbarLayout::LEFT, GridFieldToolbarLayout::GROW);
         $this->addComponent(GridFieldSearch::create([
-            'Name' => _t(Contact::class . '.NAME', 'Name'),
+            'Name' => _t(Contact::class . '.NAME', 'Display name'),
             'Account.Email' => _t(__CLASS__ . '.EMAIL', 'Email'),
             'Address.Summary' => _t(__CLASS__ . '.SEARCH_ADDRESS', 'Address'),
         ], $slot->getFragment()));

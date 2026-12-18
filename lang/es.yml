@@ -1,0 +1,163 @@
+es:
+  Clesson\Silverstripe\Contacts\Forms\GridFieldConfig_ContactsInContactManager:
+    DOWNLOADS: 'Descargas'
+    FILTERS: 'Filtros'
+    ACTIONS: 'Acciones'
+    EMAIL: 'Correo electrónico'
+    SEARCH_ADDRESS: 'Dirección'
+    MOBILE_LABEL: 'Móvil'
+  Clesson\Silverstripe\Contacts\Common:
+    ID: 'ID'
+    CREATED: 'Creado'
+    LAST_EDITED: 'Última modificación'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_BirthdayPdfExport:
+    BUTTON_LABEL: 'Cumpleaños (PDF)'
+    PDF_TITLE: 'Calendario de cumpleaños'
+    MONTH_01: 'Enero'
+    MONTH_02: 'Febrero'
+    MONTH_03: 'Marzo'
+    MONTH_04: 'Abril'
+    MONTH_05: 'Mayo'
+    MONTH_06: 'Junio'
+    MONTH_07: 'Julio'
+    MONTH_08: 'Agosto'
+    MONTH_09: 'Septiembre'
+    MONTH_10: 'Octubre'
+    MONTH_11: 'Noviembre'
+    MONTH_12: 'Diciembre'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_BirthdayExport:
+    BUTTON_LABEL: 'Cumpleaños (Excel)'
+    COL_NAME: 'Nombre'
+    COL_BIRTHDAY: 'Cumpleaños'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_PhoneListExport:
+    BUTTON_LABEL: 'Lista de teléfonos (Excel)'
+    COL_NAME: 'Nombre'
+    COL_PHONE: 'Teléfono'
+    COL_MOBILE: 'Móvil'
+    COL_FAX: 'Fax'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldFilter_AddressCity:
+    ALL_CITIES: 'Todas las ciudades'
+    LABEL: 'Ciudad'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldFilter_AddressRegion:
+    ALL_REGIONS: 'Todas las regiones'
+    LABEL: 'Región'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldFilter_AddressCountry:
+    ALL_COUNTRIES: 'Todos los países'
+    LABEL: 'País'
+
+  Clesson\Silverstripe\Contacts\Admins\ContactManager:
+    MENUTITLE: 'Contactos'
+
+  Clesson\Silverstripe\Contacts\Forms\AvatarUploadField:
+    CHOOSE: 'Subir o reemplazar el avatar'
+    REMOVE: 'Eliminar el avatar'
+    TITLE: 'Elegir el recorte del avatar'
+    INSTRUCTIONS: 'Arrastre la imagen o utilice las teclas de flecha para colocarla. Ajuste el zoom para elegir el recorte.'
+    ZOOM: 'Zoom'
+    CONFIRM: 'Aplicar'
+    CANCEL: 'Cancelar'
+    UPLOADING: 'Subiendo el avatar...'
+    REMOVING: 'Eliminando el avatar...'
+    SAVED: 'Avatar guardado.'
+    REMOVED: 'Avatar eliminado.'
+    ERROR: 'No se ha podido guardar el avatar. Inténtelo de nuevo.'
+    IMAGE_ERROR: 'Elija una imagen JPEG, PNG o WebP válida que no supere el tamaño de archivo permitido.'
+    INVALID_CROP: 'La imagen o el recorte seleccionado no es válido. Elija otra imagen u otro recorte.'
+
+  Clesson\Silverstripe\Contacts\Models\ContactConfig:
+    SINGULARNAME: 'Configuración de contactos'
+    PLURALNAME: 'Configuraciones de contactos'
+    ADMINISTRATION: 'Administración'
+
+
+  Clesson\Silverstripe\Contacts\Models\ContactTag:
+    PLURALNAME: 'Grupos de contactos'
+    SINGULARNAME: 'Grupo de contactos'
+    TITLE: 'Título'
+    NAME: 'Nombre'
+    UKEY: 'Clave única'
+    CONTACTS: 'Contactos asignados'
+
+  Clesson\Silverstripe\Contacts\Models\Contact:
+    PLURALNAME: 'Contactos'
+    SINGULARNAME: 'Contacto'
+    NAME: 'Nombre para mostrar'
+    NOTE: 'Nota'
+    TAGS: 'Grupos'
+    CONTACT_PERMISSIONS: 'Contactos'
+    USE_CONTACTS: 'Editar y utilizar contactos'
+    USE_CONTACTS_HELP: 'Permite editar y gestionar los registros de contactos'
+    DOWNLOAD_CONTACTS: 'Descargar contactos'
+    DOWNLOAD_CONTACTS_HELP: 'Permite descargar los registros de contactos como vCard'
+    ACCOUNT: 'Usuario del sistema'
+    DOWNLOAD_VCARD: 'Descargar vCard'
+    PHONE: 'Teléfono'
+    MOBILE: 'Móvil'
+    FAX: 'Fax'
+    CONTACT_DETAILS: 'Datos de contacto'
+    ICON: 'Icono'
+
+  Duration:
+    YEARS: '{n} años'
+    MONTHS: '{n} meses'
+    DAYS: '{n} días'
+
+  Clesson\Silverstripe\Contacts\Constants\Gender:
+    NOT_KNOWN: 'Desconocido'
+    MALE: 'Masculino'
+    FEMALE: 'Femenino'
+    NOT_APPLICABLE: 'No aplicable'
+    SALUTATION_MALE: 'Sr.'
+    SALUTATION_FEMALE: 'Sra.'
+
+  Clesson\Silverstripe\Contacts\Extensions\SiteConfigOwner:
+    SITE_OWNER: 'Propietario del sitio web'
+
+  Clesson\Silverstripe\Contacts\Extensions\ContactPaymentAccountsExtension:
+    PAYMENT_ACCOUNTS: 'Cuentas de pago'
+
+  Clesson\Silverstripe\Contacts\Extensions\PaymentAccountContactExtension:
+    CONTACT: 'Contacto'
+
+  Clesson\Silverstripe\Contacts\Models\Company:
+    SINGULARNAME: 'Empresa'
+    PLURALNAME: 'Empresas'
+    NAME1: 'Nombre de la empresa'
+    NAME2: 'Complemento del nombre de la empresa'
+    ADDRESS: 'Dirección comercial'
+    EMPLOYEES: 'Empleados'
+
+  Clesson\Silverstripe\Contacts\Models\Person:
+    SINGULARNAME: 'Persona'
+    PLURALNAME: 'Personas'
+    GENDER: 'Sexo'
+    PERSON_TITLE: 'Título'
+    FIRST_NAME: 'Nombre'
+    LAST_NAME: 'Apellidos'
+    NICKNAME: 'Apodo'
+    SECOND_NAME: 'Segundo nombre'
+    SUFFIX: 'Sufijo'
+    BIRTHDAY: 'Fecha de nacimiento'
+    DAY_OF_DEATH: 'Fecha de fallecimiento'
+    ANNIVERSARY: 'Aniversario'
+    MARITAL_STATUS: 'Estado civil'
+    AGE: 'Edad'
+    FULL_NAME: 'Nombre completo'
+    ADDRESS: 'Dirección particular'
+
+  Clesson\Silverstripe\Contacts\Models\Employee:
+    SINGULARNAME: 'Empleado'
+    PLURALNAME: 'Empleados'
+    PERSON: 'Persona'
+    COMPANY: 'Empresa'
+    DEPARTMENT: 'Departamento'
+    ADDRESS: 'Dirección laboral'
+
+  Clesson\Silverstripe\Contacts\Extensions\ContactableMember:
+    CONTACT: 'Contacto vinculado'

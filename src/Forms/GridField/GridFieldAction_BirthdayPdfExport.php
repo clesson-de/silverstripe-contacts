@@ -50,6 +50,8 @@ class GridFieldAction_BirthdayPdfExport implements GridField_HTMLProvider, GridF
     private const PAGE_W   = 420.0;
     private const PAGE_H   = 297.0;
     private const MARGIN   = 10.0;
+
+    /** Height of the month header row in mm. */
     private const HEADER_H = 10.0;
 
     /**
@@ -64,7 +66,7 @@ class GridFieldAction_BirthdayPdfExport implements GridField_HTMLProvider, GridF
             return [];
         }
         $url   = $gridField->Link(self::URL_SEGMENT);
-        $label = htmlspecialchars(_t(__CLASS__ . '.BUTTON_LABEL', 'Geburtstage (PDF)'), ENT_QUOTES, 'UTF-8');
+        $label = htmlspecialchars(_t(__CLASS__ . '.BUTTON_LABEL', 'Birthdays (PDF)'), ENT_QUOTES, 'UTF-8');
         $html  = '<a href="' . $url . '" class="btn btn-secondary btn-sm font-icon-print">' . $label . '</a>';
 
         return [self::FRAGMENT => $html];
@@ -172,7 +174,7 @@ class GridFieldAction_BirthdayPdfExport implements GridField_HTMLProvider, GridF
     {
         $pdf = new BirthdayCalendarDocument('L', 'mm', 'A3', true, 'UTF-8', false);
         $pdf->SetCreator('Silverstripe Contacts');
-        $pdf->SetTitle(_t(__CLASS__ . '.PDF_TITLE', 'Geburtstagskalender'));
+        $pdf->SetTitle(_t(__CLASS__ . '.PDF_TITLE', 'Birthday Calendar'));
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);
         $pdf->SetMargins(self::MARGIN, self::MARGIN, self::MARGIN);
@@ -294,18 +296,18 @@ class GridFieldAction_BirthdayPdfExport implements GridField_HTMLProvider, GridF
     private function getMonthName(int $month): string
     {
         $names = [
-            1  => _t(__CLASS__ . '.MONTH_01', 'Januar'),
-            2  => _t(__CLASS__ . '.MONTH_02', 'Februar'),
-            3  => _t(__CLASS__ . '.MONTH_03', 'März'),
+            1  => _t(__CLASS__ . '.MONTH_01', 'January'),
+            2  => _t(__CLASS__ . '.MONTH_02', 'February'),
+            3  => _t(__CLASS__ . '.MONTH_03', 'March'),
             4  => _t(__CLASS__ . '.MONTH_04', 'April'),
-            5  => _t(__CLASS__ . '.MONTH_05', 'Mai'),
-            6  => _t(__CLASS__ . '.MONTH_06', 'Juni'),
-            7  => _t(__CLASS__ . '.MONTH_07', 'Juli'),
+            5  => _t(__CLASS__ . '.MONTH_05', 'May'),
+            6  => _t(__CLASS__ . '.MONTH_06', 'June'),
+            7  => _t(__CLASS__ . '.MONTH_07', 'July'),
             8  => _t(__CLASS__ . '.MONTH_08', 'August'),
             9  => _t(__CLASS__ . '.MONTH_09', 'September'),
-            10 => _t(__CLASS__ . '.MONTH_10', 'Oktober'),
+            10 => _t(__CLASS__ . '.MONTH_10', 'October'),
             11 => _t(__CLASS__ . '.MONTH_11', 'November'),
-            12 => _t(__CLASS__ . '.MONTH_12', 'Dezember'),
+            12 => _t(__CLASS__ . '.MONTH_12', 'December'),
         ];
 
         return $names[$month] ?? (string) $month;

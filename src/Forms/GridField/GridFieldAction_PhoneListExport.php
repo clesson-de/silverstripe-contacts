@@ -62,7 +62,7 @@ class GridFieldAction_PhoneListExport implements GridField_HTMLProvider, GridFie
         }
         $url   = $gridField->Link(self::URL_SEGMENT);
         $label = htmlspecialchars(
-            _t(__CLASS__ . '.BUTTON_LABEL', 'Telefonliste (Excel)'),
+            _t(__CLASS__ . '.BUTTON_LABEL', 'Phone list (Excel)'),
             ENT_QUOTES,
             'UTF-8'
         );
@@ -157,8 +157,8 @@ class GridFieldAction_PhoneListExport implements GridField_HTMLProvider, GridFie
     private function writeHeader(Worksheet $sheet): void
     {
         $sheet->setCellValue('A1', _t(__CLASS__ . '.COL_NAME', 'Name'));
-        $sheet->setCellValue('B1', _t(__CLASS__ . '.COL_PHONE', 'Telefon'));
-        $sheet->setCellValue('C1', _t(__CLASS__ . '.COL_MOBILE', 'Mobiltelefon'));
+        $sheet->setCellValue('B1', _t(__CLASS__ . '.COL_PHONE', 'Phone'));
+        $sheet->setCellValue('C1', _t(__CLASS__ . '.COL_MOBILE', 'Mobile'));
         $sheet->setCellValue('D1', _t(__CLASS__ . '.COL_FAX', 'Fax'));
         $sheet->getStyle('A1:D1')->getFont()->setBold(true);
     }

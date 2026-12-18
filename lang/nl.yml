@@ -1,0 +1,163 @@
+nl:
+  Clesson\Silverstripe\Contacts\Forms\GridFieldConfig_ContactsInContactManager:
+    DOWNLOADS: 'Downloads'
+    FILTERS: 'Filters'
+    ACTIONS: 'Acties'
+    EMAIL: 'E-mail'
+    SEARCH_ADDRESS: 'Adres'
+    MOBILE_LABEL: 'Mobiel'
+  Clesson\Silverstripe\Contacts\Common:
+    ID: 'ID'
+    CREATED: 'Aangemaakt'
+    LAST_EDITED: 'Laatst gewijzigd'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_BirthdayPdfExport:
+    BUTTON_LABEL: 'Verjaardagen (PDF)'
+    PDF_TITLE: 'Verjaardagskalender'
+    MONTH_01: 'Januari'
+    MONTH_02: 'Februari'
+    MONTH_03: 'Maart'
+    MONTH_04: 'April'
+    MONTH_05: 'Mei'
+    MONTH_06: 'Juni'
+    MONTH_07: 'Juli'
+    MONTH_08: 'Augustus'
+    MONTH_09: 'September'
+    MONTH_10: 'Oktober'
+    MONTH_11: 'November'
+    MONTH_12: 'December'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_BirthdayExport:
+    BUTTON_LABEL: 'Verjaardagen (Excel)'
+    COL_NAME: 'Naam'
+    COL_BIRTHDAY: 'Verjaardag'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldAction_PhoneListExport:
+    BUTTON_LABEL: 'Telefoonlijst (Excel)'
+    COL_NAME: 'Naam'
+    COL_PHONE: 'Telefoon'
+    COL_MOBILE: 'Mobiel'
+    COL_FAX: 'Fax'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldFilter_AddressCity:
+    ALL_CITIES: 'Alle plaatsen'
+    LABEL: 'Plaats'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldFilter_AddressRegion:
+    ALL_REGIONS: 'Alle regio’s'
+    LABEL: 'Regio'
+
+  Clesson\Silverstripe\Contacts\Forms\GridField\GridFieldFilter_AddressCountry:
+    ALL_COUNTRIES: 'Alle landen'
+    LABEL: 'Land'
+
+  Clesson\Silverstripe\Contacts\Admins\ContactManager:
+    MENUTITLE: 'Contacten'
+
+  Clesson\Silverstripe\Contacts\Forms\AvatarUploadField:
+    CHOOSE: 'Avatar uploaden of vervangen'
+    REMOVE: 'Avatar verwijderen'
+    TITLE: 'Uitsnede van avatar kiezen'
+    INSTRUCTIONS: 'Versleep de afbeelding of gebruik de pijltoetsen om deze te positioneren. Pas de zoom aan om de uitsnede te kiezen.'
+    ZOOM: 'Zoom'
+    CONFIRM: 'Toepassen'
+    CANCEL: 'Annuleren'
+    UPLOADING: 'Avatar wordt geüpload...'
+    REMOVING: 'Avatar wordt verwijderd...'
+    SAVED: 'Avatar opgeslagen.'
+    REMOVED: 'Avatar verwijderd.'
+    ERROR: 'De avatar kon niet worden opgeslagen. Probeer het opnieuw.'
+    IMAGE_ERROR: 'Kies een geldige JPEG-, PNG- of WebP-afbeelding binnen de toegestane bestandsgrootte.'
+    INVALID_CROP: 'De afbeelding of de gekozen uitsnede is ongeldig. Kies een andere afbeelding of uitsnede.'
+
+  Clesson\Silverstripe\Contacts\Models\ContactConfig:
+    SINGULARNAME: 'Contactconfiguratie'
+    PLURALNAME: 'Contactconfiguraties'
+    ADMINISTRATION: 'Beheer'
+
+
+  Clesson\Silverstripe\Contacts\Models\ContactTag:
+    PLURALNAME: 'Contactgroepen'
+    SINGULARNAME: 'Contactgroep'
+    TITLE: 'Titel'
+    NAME: 'Naam'
+    UKEY: 'Unieke sleutel'
+    CONTACTS: 'Toegewezen contacten'
+
+  Clesson\Silverstripe\Contacts\Models\Contact:
+    PLURALNAME: 'Contacten'
+    SINGULARNAME: 'Contact'
+    NAME: 'Weergavenaam'
+    NOTE: 'Notitie'
+    TAGS: 'Groepen'
+    CONTACT_PERMISSIONS: 'Contacten'
+    USE_CONTACTS: 'Contacten bewerken en gebruiken'
+    USE_CONTACTS_HELP: 'Staat het bewerken en beheren van contactgegevens toe'
+    DOWNLOAD_CONTACTS: 'Contacten downloaden'
+    DOWNLOAD_CONTACTS_HELP: 'Staat het downloaden van contactgegevens als vCard toe'
+    ACCOUNT: 'Systeemgebruiker'
+    DOWNLOAD_VCARD: 'vCard downloaden'
+    PHONE: 'Telefoon'
+    MOBILE: 'Mobiel'
+    FAX: 'Fax'
+    CONTACT_DETAILS: 'Contactgegevens'
+    ICON: 'Pictogram'
+
+  Duration:
+    YEARS: '{n} jaar'
+    MONTHS: '{n} maanden'
+    DAYS: '{n} dagen'
+
+  Clesson\Silverstripe\Contacts\Constants\Gender:
+    NOT_KNOWN: 'Onbekend'
+    MALE: 'Man'
+    FEMALE: 'Vrouw'
+    NOT_APPLICABLE: 'Niet van toepassing'
+    SALUTATION_MALE: 'Dhr.'
+    SALUTATION_FEMALE: 'Mevr.'
+
+  Clesson\Silverstripe\Contacts\Extensions\SiteConfigOwner:
+    SITE_OWNER: 'Eigenaar van de website'
+
+  Clesson\Silverstripe\Contacts\Extensions\ContactPaymentAccountsExtension:
+    PAYMENT_ACCOUNTS: 'Betaalrekeningen'
+
+  Clesson\Silverstripe\Contacts\Extensions\PaymentAccountContactExtension:
+    CONTACT: 'Contact'
+
+  Clesson\Silverstripe\Contacts\Models\Company:
+    SINGULARNAME: 'Bedrijf'
+    PLURALNAME: 'Bedrijven'
+    NAME1: 'Bedrijfsnaam'
+    NAME2: 'Toevoeging aan bedrijfsnaam'
+    ADDRESS: 'Bedrijfsadres'
+    EMPLOYEES: 'Medewerkers'
+
+  Clesson\Silverstripe\Contacts\Models\Person:
+    SINGULARNAME: 'Persoon'
+    PLURALNAME: 'Personen'
+    GENDER: 'Geslacht'
+    PERSON_TITLE: 'Titel'
+    FIRST_NAME: 'Voornaam'
+    LAST_NAME: 'Achternaam'
+    NICKNAME: 'Bijnaam'
+    SECOND_NAME: 'Tweede voornaam'
+    SUFFIX: 'Achtervoegsel'
+    BIRTHDAY: 'Geboortedatum'
+    DAY_OF_DEATH: 'Overlijdensdatum'
+    ANNIVERSARY: 'Jubileum'
+    MARITAL_STATUS: 'Burgerlijke staat'
+    AGE: 'Leeftijd'
+    FULL_NAME: 'Volledige naam'
+    ADDRESS: 'Privéadres'
+
+  Clesson\Silverstripe\Contacts\Models\Employee:
+    SINGULARNAME: 'Medewerker'
+    PLURALNAME: 'Medewerkers'
+    PERSON: 'Persoon'
+    COMPANY: 'Bedrijf'
+    DEPARTMENT: 'Afdeling'
+    ADDRESS: 'Werkadres'
+
+  Clesson\Silverstripe\Contacts\Extensions\ContactableMember:
+    CONTACT: 'Gekoppeld contact'

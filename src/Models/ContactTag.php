@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Contacts\Models;
 
 use Clesson\Silverstripe\Contacts\Forms\GridFieldConfig_ContactsInContactTag;
@@ -9,6 +11,8 @@ use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\DB;
+use SilverStripe\ORM\ManyManyList;
+use SilverStripe\Security\Member;
 use SilverStripe\View\Parsers\URLSegmentFilter;
 use SilverStripe\Core\Validation\ValidationResult;
 
@@ -17,7 +21,7 @@ use SilverStripe\Core\Validation\ValidationResult;
  *
  * @property string $Name
  * @property string $Ukey
- * @method \SilverStripe\ORM\ManyManyListContact[] Contacts()
+ * @method ManyManyList|Contact[] Contacts()
  *
  * @package Clesson\Silverstripe\Contacts
  * @subpackage Models
@@ -45,8 +49,8 @@ class ContactTag extends DataObject
      * @inheritdoc
      */
     private static $db = [
-        'Name' => 'Varchar',
-        'Ukey' => 'Varchar',
+        'Name' => 'Varchar(255)',
+        'Ukey' => 'Varchar(255)',
     ];
 
     /**
@@ -68,15 +72,15 @@ class ContactTag extends DataObject
     /**
      * @inheritdoc
      */
-    public function fieldLabels($includerelations = true)
+    public function fieldLabels($includerelations = true): array
     {
         $labels = parent::fieldLabels($includerelations);
         $labels['Title'] = _t(__CLASS__ . '.TITLE', 'Title');
         $labels['Name'] = _t(__CLASS__ . '.NAME', 'Name');
-        $labels['Ukey'] = _t(__CLASS__ . '.UKEY', 'Ukey');
-        $labels['Contacts'] = _t(__CLASS__ . '.CONTACTS', 'Contacts');
+        $labels['Ukey'] = _t(__CLASS__ . '.UKEY', 'Unique key');
+        $labels['Contacts'] = _t(__CLASS__ . '.CONTACTS', 'Assigned contacts');
         $labels['Created'] = _t('Clesson\Silverstripe\Contacts\Common.CREATED', 'Created');
-        $labels['LastEdited'] = _t('Clesson\Silverstripe\Contacts\Common.LASTEDITED', 'Last edited');
+        $labels['LastEdited'] = _t('Clesson\Silverstripe\Contacts\Common.LAST_EDITED', 'Last edited');
         $labels['ID'] = _t('Clesson\Silverstripe\Contacts\Common.ID', 'ID');
         return $labels;
     }
@@ -84,7 +88,7 @@ class ContactTag extends DataObject
     /**
      * @inheritdoc
      */
-    public function  getCMSFields()
+    public function getCMSFields(): FieldList
     {
         $fields = new FieldList();
 
@@ -104,8 +108,8 @@ class ContactTag extends DataObject
     /**
      * Validate that Name and Ukey are present.
      *
-     * Ukey wird dabei mit dem gleichen Filter geprüft wie in onBeforeWrite,
-     * damit Leerzeichen-only Eingaben, die später normalisiert würden, nicht fälschlich fehlschlagen.
+     * Ukey is checked with the same filter as in onBeforeWrite, so that the validated value
+     * is the one that gets stored.
      *
      * @return ValidationResult
      */
@@ -117,7 +121,7 @@ class ContactTag extends DataObject
             $result->addError(_t(Form::class . '.FIELDISREQUIRED', '{name} is required', ['name' => $this->fieldLabel('Name')]));
         }
 
-        $filteredUkey = static::normalize_ukey($this->Ukey);
+        $filteredUkey = static::normalize_ukey((string)$this->Ukey);
         if ($filteredUkey === '') {
             $result->addError(_t(Form::class . '.FIELDISREQUIRED', '{name} is required', ['name' => $this->fieldLabel('Ukey')]));
         } else {
@@ -132,12 +136,57 @@ class ContactTag extends DataObject
     }
 
     /**
+     * Only administrators may view contact tags by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canView($member = null): bool
+    {
+        return (bool)parent::canView($member);
+    }
+
+    /**
+     * Only administrators may edit contact tags by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canEdit($member = null): bool
+    {
+        return (bool)parent::canEdit($member);
+    }
+
+    /**
+     * Only administrators may create contact tags by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @param array $context
+     * @return bool
+     */
+    public function canCreate($member = null, $context = []): bool
+    {
+        return (bool)parent::canCreate($member, $context);
+    }
+
+    /**
+     * Only administrators may delete contact tags by default; extensions can change this.
+     *
+     * @param Member|null $member
+     * @return bool
+     */
+    public function canDelete($member = null): bool
+    {
+        return (bool)parent::canDelete($member);
+    }
+
+    /**
      * Get a ContactTag by its Ukey.
      *
      * @param string $ukey The Ukey of the ContactTag.
      * @return ContactTag|null The ContactTag if found, null otherwise.
      */
-    public static function get_by_ukey(string $ukey) : ?ContactTag
+    public static function get_by_ukey(string $ukey): ?ContactTag
     {
         return ContactTag::get()->where(['Ukey' => $ukey])->first();
     }
@@ -145,24 +194,25 @@ class ContactTag extends DataObject
     /**
      * @inheritdoc
      */
-    public function onBeforeWrite()
+    public function onBeforeWrite(): void
     {
         parent::onBeforeWrite();
 
-        $this->Ukey = static::normalize_ukey($this->Ukey);
+        $this->Ukey = static::normalize_ukey((string)$this->Ukey);
     }
 
     /**
+     * Creates the tags configured in $default_tags that do not exist yet.
+     *
      * @return void
-     * @throws \SilverStripe\Core\Validation\ValidationException
      */
-    public function requireDefaultRecords()
+    public function requireDefaultRecords(): void
     {
         parent::requireDefaultRecords();
         if (static::class === ContactTag::class) {
             $defaultRecords = $this->config()->get('default_tags');
             foreach($defaultRecords as $ukey => $name) {
-                $ukey = static::normalize_ukey($ukey);
+                $ukey = static::normalize_ukey((string)$ukey);
                 $tag = ContactTag::get_by_ukey($ukey);
                 if (!$tag) {
                     $tag = ContactTag::create();

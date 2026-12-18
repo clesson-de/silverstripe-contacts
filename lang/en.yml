@@ -79,6 +79,7 @@ en:
   Clesson\Silverstripe\Contacts\Models\ContactTag:
     PLURALNAME: 'Contact tags'
     SINGULARNAME: 'Contact tag'
+    TITLE: 'Title'
     NAME: 'Name'
     UKEY: 'Unique key'
     CONTACTS: 'Assigned contacts'

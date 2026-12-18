@@ -28,23 +28,33 @@
         "silverstripe/framework": "^6",
         "silverstripe/assets": "^3",
         "silverstripe/asset-admin": "^3",
+        "silverstripe/admin": "^3",
+        "silverstripe/siteconfig": "^6",
         "clesson-de/silverstripe-geocoding": "^1",
         "clesson-de/silverstripe-payment-accounts": "^1",
+        "clesson-de/silverstripe-gridfield-pro": "^2",
+        "clesson-de/silverstripe-autocomplete": "^1",
         "giggsey/libphonenumber-for-php": "^8.13",
         "phpoffice/phpspreadsheet": "^5.10",
         "tecnickcom/tcpdf": "^7",
         "lekoala/silverstripe-cms-actions": "^2",
         "symbiote/silverstripe-gridfieldextensions": "^5",
-        "clesson-de/silverstripe-gridfield-pro": "^2",
-        "clesson-de/silverstripe-autocomplete": "^1",
-        "sabre/vobject": "^5.0"
+        "sabre/vobject": "^5.0",
+        "psr/log": "^3"
     },
     "require-dev": {
-        "clesson-de/silverstripe-codeguard": "^0.0.3"
+        "clesson-de/silverstripe-codeguard": "^0.0.3",
+        "phpunit/phpunit": "^11",
+        "silverstripe/sqlite3": "^4"
     },
     "autoload": {
         "psr-4": {
             "Clesson\\Silverstripe\\Contacts\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Clesson\\Silverstripe\\Contacts\\Tests\\": "tests/"
         }
     },
     "extra": {

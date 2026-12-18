@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Contacts\Controllers;
 
 use Clesson\Silverstripe\Contacts\Models\Contact;
@@ -14,7 +16,7 @@ use SilverStripe\View\Parsers\URLSegmentFilter;
  * @package Clesson\Silverstripe\Contacts
  * @subpackage Controllers
  */
-class ContactController extends \SilverStripe\Control\Controller
+class ContactController extends Controller
 {
 
     /**
@@ -27,7 +29,7 @@ class ContactController extends \SilverStripe\Control\Controller
     /**
      * Download contact as a vCard file.
      */
-    public function vcard(HTTPRequest $request)
+    public function vcard(HTTPRequest $request): HTTPResponse
     {
         if ($Slug = $this->getRequest()->param('Slug')) {
             if ($contact = Contact::get_by_slug($Slug)) {
@@ -41,6 +43,12 @@ class ContactController extends \SilverStripe\Control\Controller
         return $this->getResponse();
     }
 
+    /**
+     * Builds the file download response with the vCard of the contact.
+     *
+     * @param Contact $contact
+     * @return HTTPResponse
+     */
     protected function vcardResponse(Contact $contact): HTTPResponse
     {
         $body = $contact->getVCard()->serialize();

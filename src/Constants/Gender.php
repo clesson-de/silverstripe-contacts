@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Contacts\Constants;
 
 /**
@@ -11,21 +13,27 @@ namespace Clesson\Silverstripe\Contacts\Constants;
 class Gender
 {
 
-    /**
-     *
-     */
+    /** Gender is not known (values follow ISO/IEC 5218). */
     public const NOT_KNOWN = 0;
+
+    /** Male. */
     public const MALE = 1;
+
+    /** Female. */
     public const FEMALE = 2;
+
+    /** Neither male nor female applies. */
     public const NOT_APPLICABLE = 9;
 
     /**
-     * @return array
+     * Returns all genders mapped to their translated labels.
+     *
+     * @return array<int, string>
      */
     public static function options(): array
     {
         return [
-            self::NOT_KNOWN => _t(__CLASS__ . '.NOT_KNOWN', 'Not known'),
+            self::NOT_KNOWN => _t(__CLASS__ . '.NOT_KNOWN', 'Unknown'),
             self::MALE => _t(__CLASS__ . '.MALE', 'Male'),
             self::FEMALE => _t(__CLASS__ . '.FEMALE', 'Female'),
             self::NOT_APPLICABLE => _t(__CLASS__ . '.NOT_APPLICABLE', 'Not applicable'),
@@ -33,6 +41,8 @@ class Gender
     }
 
     /**
+     * Returns the translated label of a gender, or the raw value if it is unknown.
+     *
      * @param mixed $value
      * @return string
      */
@@ -43,6 +53,8 @@ class Gender
     }
 
     /**
+     * Returns the translated salutation, or null if the gender has none.
+     *
      * @param mixed $value
      * @return string|null
      */
@@ -51,12 +63,14 @@ class Gender
         if ($value === self::MALE) {
             return _t(__CLASS__ . '.SALUTATION_MALE', 'Mr.');
         } else if ($value === self::FEMALE) {
-            return _t(__CLASS__ . '.SALUTATION_FEMALE', 'Mrs.');
+            return _t(__CLASS__ . '.SALUTATION_FEMALE', 'Ms.');
         }
         return null;
     }
 
     /**
+     * Returns the HTML badge of a gender, or an empty string if it has none.
+     *
      * @param mixed $value
      * @return string
      */

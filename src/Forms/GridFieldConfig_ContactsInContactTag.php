@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Clesson\Silverstripe\Contacts\Forms;
 
 use Clesson\Silverstripe\Contacts\Models\Contact;
@@ -18,11 +20,12 @@ use SilverStripe\Forms\GridField\GridFieldToolbarHeader;
 class GridFieldConfig_ContactsInContactTag extends GridFieldConfig
 {
 
-
     /**
-     * @param $itemsPerPage
-     * @param $showPagination
-     * @param $showAdd
+     * Lists the assigned contacts with icon and name, without add or delete actions.
+     *
+     * @param int|null $itemsPerPage
+     * @param bool|null $showPagination
+     * @param bool|null $showAdd
      */
     public function __construct($itemsPerPage = null, $showPagination = null, $showAdd = null)
     {
@@ -41,7 +44,7 @@ class GridFieldConfig_ContactsInContactTag extends GridFieldConfig
                 }
             ],
             'Name' => [
-                'title' => _t(Contact::class . '.NAME', 'Name'),
+                'title' => _t(Contact::class . '.NAME', 'Display name'),
                 'callback' => function($record, $column, $grid) {
                     return $record->Name;
                 }
