@@ -131,7 +131,7 @@ using the current member's formats and sorts by `LastEdited`.
 |---|---|---|
 | `ContactPaymentAccountsExtension` | `Contact` | `has_many PaymentAccounts` |
 | `PaymentAccountContactExtension` | `PaymentAccount` | `has_one Contact` |
-| `ContactableMember` | `Member` | Reverse link to `Contact` |
+| `ContactableMember` | `Member` | Reverse link to `Contact`; the field **Linked contact** needs the permission `ACCESS_CONTACTS` |
 | `SiteConfigOwner` | `SiteConfig` | `has_one SiteOwner → Contact` |
 
 ---
