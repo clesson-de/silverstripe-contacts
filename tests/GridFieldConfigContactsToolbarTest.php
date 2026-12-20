@@ -29,7 +29,6 @@ use SilverStripe\Forms\Form;
 use SilverStripe\Forms\GridField\GridField;
 use SilverStripe\Forms\GridField\GridFieldButtonRow;
 use SilverStripe\Forms\GridField\GridFieldDataColumns;
-use SilverStripe\Forms\GridField\GridFieldLazyLoader;
 use SilverStripe\i18n\i18n;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\Security\Member;
@@ -53,7 +52,6 @@ class GridFieldConfigContactsToolbarTest extends SapphireTest
         $config = GridFieldConfig_ContactsInContactManager::create();
         self::assertInstanceOf(GridFieldToolbar::class, $config->getComponentByType(GridFieldButtonRow::class));
         self::assertCount(1, $config->getComponentsByType(GridFieldButtonRow::class));
-        self::assertNotNull($config->getComponentByType(GridFieldLazyLoader::class));
         $filters = $config->getComponentsByType(GridField_ButtonFilter::class)->toArray();
         self::assertSame('toolbar-before-contact-types', $filters[0]->getTargetFragment());
         self::assertSame([Company::class, Person::class], $filters[0]->getSelectedValues());

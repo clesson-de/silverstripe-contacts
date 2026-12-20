@@ -32,7 +32,7 @@
         "silverstripe/siteconfig": "^6",
         "clesson-de/silverstripe-geocoding": "^1",
         "clesson-de/silverstripe-payment-accounts": "^1",
-        "clesson-de/silverstripe-gridfield-pro": "^2",
+        "clesson-de/silverstripe-gridfield-pro": "^2.6",
         "clesson-de/silverstripe-autocomplete": "^1",
         "giggsey/libphonenumber-for-php": "^8.13",
         "phpoffice/phpspreadsheet": "^5.10",

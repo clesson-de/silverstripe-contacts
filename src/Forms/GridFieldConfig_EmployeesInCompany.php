@@ -6,6 +6,7 @@ namespace Clesson\Silverstripe\Contacts\Forms;
 
 use Clesson\Silverstripe\Contacts\Models\Contact;
 use Clesson\Silverstripe\Contacts\Models\Employee;
+use Clesson\Silverstripe\Forms\GridField\GridFieldTabLoader;
 use SilverStripe\Forms\GridField\GridFieldButtonRow;
 use SilverStripe\Forms\GridField\GridFieldConfig;
 use SilverStripe\Forms\GridField\GridFieldDataColumns;
@@ -29,6 +30,7 @@ class GridFieldConfig_EmployeesInCompany extends GridFieldConfig
     public function __construct(?int $itemsPerPage = 20)
     {
         parent::__construct();
+        $this->addComponent(GridFieldTabLoader::create());
 
         $this->addComponent(GridFieldButtonRow::create('before'));
         $this->addComponent(GridFieldSortableHeader::create());

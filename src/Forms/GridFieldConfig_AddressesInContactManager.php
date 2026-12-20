@@ -15,12 +15,13 @@ use Clesson\Silverstripe\Forms\GridField\GridFieldAddNewDropdown;
 use Clesson\Silverstripe\Forms\GridField\GridFieldSearch;
 use Clesson\Silverstripe\Forms\GridField\GridFieldToolbar;
 use Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates;
-use SilverStripe\Forms\GridField\GridFieldLazyLoader;
+use Clesson\Silverstripe\Forms\GridField\GridFieldTabLoader;
 use SilverStripe\Forms\GridField\GridFieldConfig;
 use SilverStripe\Forms\GridField\GridFieldDataColumns;
 use SilverStripe\Forms\GridField\GridFieldDeleteAction;
 use SilverStripe\Forms\GridField\GridFieldDetailForm;
 use SilverStripe\Forms\GridField\GridFieldEditButton;
+use SilverStripe\Forms\GridField\GridFieldPaginator;
 use SilverStripe\Forms\GridField\GridFieldSortableHeader;
 use SilverStripe\ORM\FieldType\DBField;
 
@@ -56,6 +57,7 @@ class GridFieldConfig_AddressesInContactManager extends GridFieldConfig
 
         $dataColumns->setDisplayFields($this->buildDisplayFields());
 
+        $this->addComponent(GridFieldPaginator::create($itemsPerPage ?? 20));
         $this->addComponent(GridFieldDetailForm::create(null, $showPagination, $showAdd));
         $this->extend('updateConfig');
     }
@@ -65,7 +67,7 @@ class GridFieldConfig_AddressesInContactManager extends GridFieldConfig
     {
         $toolbar = GridFieldToolbar::install($this);
         $filters = $toolbar->addItem('address-filters');
-        $this->addComponent(GridFieldLazyLoader::create());
+        $this->addComponent(GridFieldTabLoader::create());
         $this->addComponent(GridFieldAddNewDropdown::create('buttons-before-right')->setClasses([Address::class]));
         $this->addComponent(GridFieldFilter_AddressCity::create($filters->getFragment()));
         $this->addComponent(GridFieldFilter_AddressRegion::create($filters->getFragment()));

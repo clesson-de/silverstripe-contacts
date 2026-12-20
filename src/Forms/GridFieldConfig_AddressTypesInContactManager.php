@@ -6,6 +6,7 @@ namespace Clesson\Silverstripe\Contacts\Forms;
 
 use Clesson\Silverstripe\Geocoding\Models\AddressType;
 use Clesson\Silverstripe\Forms\GridField\GridFieldRecordDates;
+use Clesson\Silverstripe\Forms\GridField\GridFieldTabLoader;
 use SilverStripe\Forms\GridField\GridFieldAddNewButton;
 use SilverStripe\Forms\GridField\GridFieldButtonRow;
 use SilverStripe\Forms\GridField\GridFieldConfig;
@@ -36,6 +37,7 @@ class GridFieldConfig_AddressTypesInContactManager extends GridFieldConfig
     public function __construct($itemsPerPage = null, $showPagination = null, $showAdd = null)
     {
         parent::__construct();
+        $this->addComponent(GridFieldTabLoader::create());
 
         $this->addComponent(GridFieldButtonRow::create('before'));
         $this->addComponent(GridFieldAddNewButton::create('buttons-before-right'));

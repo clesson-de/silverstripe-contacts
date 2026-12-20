@@ -9,6 +9,7 @@ use SilverStripe\Forms\GridField\GridFieldButtonRow;
 use SilverStripe\Forms\GridField\GridFieldConfig;
 use SilverStripe\Forms\GridField\GridFieldDataColumns;
 use SilverStripe\Forms\GridField\GridFieldDetailForm;
+use SilverStripe\Forms\GridField\GridFieldPaginator;
 use SilverStripe\Forms\GridField\GridFieldToolbarHeader;
 
 /**
@@ -51,6 +52,7 @@ class GridFieldConfig_ContactsInContactTag extends GridFieldConfig
             ],
         ]);
 
+        $this->addComponent(GridFieldPaginator::create($itemsPerPage ?? 20));
         $this->addComponent(GridFieldDetailForm::create(null, $showPagination, $showAdd));
 
         $this->extend('updateConfig');

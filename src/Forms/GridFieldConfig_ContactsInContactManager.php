@@ -26,7 +26,6 @@ use SilverStripe\Forms\GridField\GridFieldDataColumns;
 use SilverStripe\Forms\GridField\GridFieldDeleteAction;
 use SilverStripe\Forms\GridField\GridFieldDetailForm;
 use SilverStripe\Forms\GridField\GridFieldEditButton;
-use SilverStripe\Forms\GridField\GridFieldLazyLoader;
 use SilverStripe\Forms\GridField\GridFieldPageCount;
 use SilverStripe\Forms\GridField\GridFieldPaginator;
 use SilverStripe\Forms\GridField\GridFieldSortableHeader;
@@ -59,7 +58,6 @@ class GridFieldConfig_ContactsInContactManager extends GridFieldConfig
         $this->addSearch($toolbar);
         $tagFilterSlot = $toolbar->addItem('contact-tags');
         $charFilterSlot = $toolbar->addFullWidthItem('alphabet');
-        $this->addComponent(GridFieldLazyLoader::create());
         $this->addComponent(GridFieldToolbarHeader::create());
         $this->addComponent(GridFieldSortableHeader::create()->setFieldSorting([
             GridFieldRecordDates::COLUMN => 'LastEdited',
